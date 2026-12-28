@@ -1,0 +1,3 @@
+MediaPipe Tasks Vision and Pose Landmarker Lite from Google, distributed under Apache 2.0. See LICENSE.txt.
+https://github.com/google-ai-edge/mediapipe
+https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; media-src blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Exercise Form</title>
+    <meta name="theme-color" content="#102b26" />
+    <link rel="manifest" href="app.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-v2.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-v2.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="192.png" width="38" alt="" />Exercise Form
+        <small id="cache">On device</small>
+      </header>
+      <h1>Review your set</h1>
+      <p>
+        Choose one clip for a rep-by-rep breakdown. Your video stays on this
+        device.
+      </p>
+      <fieldset id="setup">
+        <label
+          >Exercise<select id="lift">
+            <option value="rdl">Romanian deadlift</option>
+            <option value="curl">Bicep curl</option>
+            <option value="lunge">Lunge</option>
+          </select></label
+        >
+        <label
+          >Camera angle<select id="view">
+            <option value="side">Side profile</option>
+            <option value="front">Front view</option>
+          </select></label
+        >
+        <label id="leg" hidden
+          >Lead leg (your side)<select id="lead">
+            <option>Left</option>
+            <option>Right</option>
+          </select></label
+        >
+        <section>
+          <svg viewBox="0 0 104 136" aria-hidden="true">
+            <path
+              d="M5 25V6h20m54 0h20v19M5 111v19h20m54 0h20v19"
+              fill="none"
+              stroke="#79ab94"
+              stroke-width="3"
+            />
+            <circle id="head" cx="52" cy="23" r="9" fill="#154c3f" />
+            <path
+              id="figure"
+              fill="none"
+              stroke="#154c3f"
+              stroke-width="8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <div>
+            <b>Camera setup</b>
+            <p id="guide"></p>
+          </div>
+        </section>
+        <p class="fine">
+          Use 1× at hip height, level and steady, about 2–3 m away. Keep one
+          person fully lit and in frame. Start and finish standing still. Trim
+          to 2–90 seconds.
+        </p>
+        <label class="pick"
+          >＋ Choose video<input
+            id="clip"
+            type="file"
+            accept="video/*,.mov,.mp4"
+        /></label>
+      </fieldset>
+      <video hidden playsinline muted controls disablepictureinpicture></video>
+      <button id="go" hidden>Analyze set</button
+      ><button id="clear" hidden>Clear clip</button>
+      <progress hidden></progress>
+      <div role="status" id="status"></div>
+      <div id="report"></div>
+      <details>
+        <summary>Privacy &amp; limits</summary>
+        <p>
+          The model sees frames locally. Only body measurements are used for
+          feedback. No uploads, analytics, exports or saved clips. Clear removes
+          the app’s reference. Hosting and update checks can reveal your IP.
+          Even a stick figure could be identifiable.
+        </p>
+        <p>
+          2D estimates can miss fast reps, hidden joints, mirroring or camera
+          motion. These are movement prompts, not medical advice or injury
+          predictions. Spine shape, load and pain cannot be assessed.
+        </p>
+      </details>
+      <details>
+        <summary>Install on iPhone</summary>
+        <p>
+          In Safari, tap Share → Add to Home Screen. Enable Open as Web App if
+          shown. Launch online and wait for Offline ready. Updates install
+          automatically when online. Reopen after clearing a clip if needed.
+        </p>
+      </details>
+    </main>
+  </body>
+</html>
